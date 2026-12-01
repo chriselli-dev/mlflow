@@ -462,7 +462,7 @@ error_handling_judge = make_judge(
 
 ## Debugging Agent Judges
 
-To see the actual MCP tool calls that the Agent-as-a-Judge makes while analyzing your trace, enable debug logging:
+To see the actual tool calls that the Agent-as-a-Judge makes while analyzing your trace, enable debug logging:
 
 ```python
 import logging
@@ -484,12 +484,10 @@ feedback = tool_call_judge(trace=trace)
 With debug logging enabled, you'll see output like:
 
 ```
-DEBUG:mlflow.genai.judges:Calling tool: GetTraceInfo
-DEBUG:mlflow.genai.judges:Tool response: {"trace_id": "abc123", "duration_ms": 4000, ...}
-DEBUG:mlflow.genai.judges:Calling tool: ListSpans
-DEBUG:mlflow.genai.judges:Tool response: [{"span_id": "def456", "name": "fetch_data", ...}]
-DEBUG:mlflow.genai.judges:Calling tool: GetSpan with span_id=def456
-DEBUG:mlflow.genai.judges:Tool response: {"duration_ms": 2500, "inputs": {"query": "SELECT * FROM users"}, ...}
+YYYY/MM/DD HH:MM:SS DEBUG mlflow.genai.judges.tools.registry: Invoking tool 'list_spans' with args: {}
+YYYY/MM/DD HH:MM:SS DEBUG mlflow.genai.judges.tools.registry: Tool 'list_spans' returned: ListSpansResult(spans=[SpanInfo(span_id='def456', name='fetch_data', ...)], next_page_token=None)
+YYYY/MM/DD HH:MM:SS DEBUG mlflow.genai.judges.tools.registry: Invoking tool 'get_span' with args: {'span_id': 'def456'}
+YYYY/MM/DD HH:MM:SS DEBUG mlflow.genai.judges.tools.registry: Tool 'get_span' returned: SpanResult(span_id='def456', content='...', ...)
 ```
 
 ## Next steps
